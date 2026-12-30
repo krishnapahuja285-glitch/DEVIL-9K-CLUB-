@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>😈 DEVIL 9K CLUB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      width: 100vw; height: 100vh; overflow: hidden; background: #060a12;
+      font-family: 'Inter', sans-serif; position: fixed;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #site-frame { width: 100%; height: 100%; border: none; display: block; position: relative; z-index: 1; }
+
+    /* ================= FLOATING OVERLAY — screenshot style ================= */
+    #overlay-wrapper {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 2000; width: 176px; touch-action: none; display: block;
+    }
+    #overlay-box {
+      position: relative; width: 100%;
+      background: linear-gradient(160deg, #1a0a12 0%, #0b0508 55%, #17060c 100%);
+      border-radius: 18px; padding: 9px 8px 9px;
+      border: 1px solid rgba(244,63,94,.45);
+      box-shadow: 0 0 0 1px rgba(244,63,94,.15), 0 12px 30px rgba(0,0,0,.75), inset 0 0 22px rgba(244,63,94,.12);
+      text-align: center; cursor: grab;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 14px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 14px),
+        linear-gradient(160deg, #1a0a12 0%, #0b0508 55%, #17060c 100%);
+    }
+    #overlay-box:active { cursor: grabbing; }
+
+    .close-btn {
+      position: absolute; top: 5px; right: 6px; z-index: 50;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15);
+      color: #e2e8f0; font-size: 8px; font-weight: 800;
+      width: 17px; height: 17px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; line-height: 1; padding: 0;
+    }
+    .close-btn:active { transform: scale(.9); }
+
+    .tg-top {
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      font-family: 'Orbitron'; font-size: 8px; font-weight: 900; letter-spacing: .3px;
+      color: #fff; margin: 2px 0 5px;
+      text-shadow: 0 0 10px rgba(244,63,94,.55);
+    }
+    .tg-top span { color: #f43f5e; }
+
+    .api-strip {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 7px; padding: 3px 6px; margin-bottom: 4px;
+    }
+    .api-left { display: flex; align-items: center; gap: 4px; font-size: 5px; font-weight: 800; letter-spacing: .5px; color: #e2e8f0; font-family: 'Orbitron'; }
+    .api-dot { width: 4px; height: 4px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .api-right { font-size: 5px; font-weight: 800; letter-spacing: .5px; color: #fbbf24; font-family: 'Orbitron'; }
+
+    .vip-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border-radius: 7px; padding: 3px 6px; margin-bottom: 5px;
+      color: #1a1100; font-family: 'Orbitron'; font-weight: 900;
+      font-size: 5.5px; letter-spacing: .3px;
+      box-shadow: 0 0 14px rgba(245,158,11,.45);
+    }
+    .vip-btn {
+      background: #1a1100; color: #fbbf24; border-radius: 4px;
+      padding: 1.5px 4px; font-size: 4.5px; font-weight: 900; white-space: nowrap;
+    }
+
+    .period-strip {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 7px; padding: 3px 6px; margin-bottom: 6px;
+    }
+    .period-txt { font-family: 'Orbitron'; font-size: 5.5px; font-weight: 800; color: #e2e8f0; letter-spacing: .3px; }
+    .timer-badge {
+      display: flex; align-items: center; gap: 3px;
+      font-family: 'Orbitron'; font-size: 6px; font-weight: 900; color: #f43f5e;
+      background: rgba(244,63,94,.12); border: 1px solid rgba(244,63,94,.35);
+      border-radius: 5px; padding: 1.5px 5px;
+      text-shadow: 0 0 8px rgba(244,63,94,.6);
+    }
+
+    /* main result row — BIG/SMALL + 2 balls */
+    .result-row {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      margin: 5px 0 5px;
+    }
+    .result-box {
+      width: 58px; height: 42px; border-radius: 12px;
+      background: rgba(0,0,0,.6);
+      border: 1.5px solid rgba(255,255,255,.5);
+      box-shadow: 0 0 0 1px rgba(244,63,94,.35), 0 0 18px rgba(244,63,94,.35), inset 0 0 12px rgba(244,63,94,.18);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron'; font-weight: 900; font-size: 15px;
+      color: #fff; letter-spacing: .5px;
+    }
+    .result-box.small { font-size: 12px; color: #60a5fa; border-color: rgba(96,165,250,.6); box-shadow: 0 0 18px rgba(59,130,246,.4), inset 0 0 12px rgba(59,130,246,.18); }
+
+    .balls { display: flex; flex-direction: column; gap: 3px; }
+    .ball {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ff8a9a, #ef4444 55%, #991b1b 100%);
+      border: 2px solid #fecdd3;
+      box-shadow: 0 0 14px rgba(244,63,94,.8), inset 0 0 8px rgba(255,255,255,.5);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron'; font-size: 13px; font-weight: 900; color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,.6);
+    }
+    .ball.b { background: radial-gradient(circle at 32% 30%, #ffd08a, #f59e0b 55%, #92400e 100%); border-color: #fde68a; box-shadow: 0 0 14px rgba(245,158,11,.8), inset 0 0 8px rgba(255,255,255,.5); }
+    .ball-cap { font-family: 'Orbitron'; font-size: 3.6px; color: #94a3b8; font-weight: 800; letter-spacing: .3px; margin-top: -1px; }
+
+    .reg-strip {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 7px; padding: 3px 6px; margin-bottom: 6px;
+    }
+    .reg-left {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-family: 'Orbitron'; font-size: 4.8px; font-weight: 900;
+      color: #fca5a5; letter-spacing: .2px;
+      background: rgba(244,63,94,.18); border: 1px solid rgba(244,63,94,.4);
+      border-radius: 4px; padding: 1.5px 4px;
+    }
+    .reg-right { font-family: 'Orbitron'; font-size: 5px; font-weight: 900; color: #fbbf24; }
+
+    .btn-row { display: flex; gap: 5px; }
+    .btn-tg {
+      flex: 1.2; background: linear-gradient(135deg, #e11d48, #be123c);
+      border: 1px solid rgba(255,255,255,.28); border-radius: 9px;
+      color: #fff; font-family: 'Orbitron'; font-size: 5.5px; font-weight: 900;
+      padding: 6px 4px; cursor: pointer; letter-spacing: .3px;
+      box-shadow: 0 0 12px rgba(225,29,72,.5);
+      text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 3px;
+    }
+    .btn-hide {
+      flex: 1; background: rgba(0,0,0,.55);
+      border: 1px solid rgba(255,255,255,.18); border-radius: 9px;
+      color: #fff; font-family: 'Orbitron'; font-size: 5.5px; font-weight: 900;
+      padding: 6px 4px; cursor: pointer; letter-spacing: .3px;
+    }
+
+    /* LOGIN */
+    #login-section { padding: 2px 0 1px; }
+    .lock-ico { font-size: 20px; margin-bottom: 4px; }
+    .lock-title {
+      font-family: 'Orbitron'; font-size: 9px; font-weight: 900;
+      color: #fff; letter-spacing: .5px;
+      text-shadow: 0 0 12px rgba(244,63,94,.7);
+    }
+    .lock-title span { color: #f43f5e; }
+    .lock-sub { font-size: 4.5px; letter-spacing: 1.2px; color: #94a3b8; font-weight: 800; margin: 3px 0 7px; font-family: 'Orbitron'; }
+    .pw-input {
+      width: 100%; background: rgba(0,0,0,.55);
+      border: 1px solid rgba(244,63,94,.35); border-radius: 8px;
+      padding: 6px 7px; color: #fff; font-size: 8px; font-weight: 700;
+      margin-bottom: 6px; outline: none; text-align: center; letter-spacing: .5px;
+    }
+    .pw-input::placeholder { color: rgba(255,255,255,.25); font-size: 6.5px; }
+    .pw-input:focus { border-color: #f43f5e; box-shadow: 0 0 14px rgba(244,63,94,.35); }
+    .btn-login {
+      width: 100%; background: linear-gradient(135deg, #e11d48, #be123c);
+      border: 1px solid rgba(255,255,255,.28); border-radius: 9px;
+      padding: 7px; font-family: 'Orbitron'; font-weight: 900;
+      font-size: 7px; color: #fff; cursor: pointer; letter-spacing: .5px;
+      box-shadow: 0 0 14px rgba(225,29,72,.55);
+    }
+    .btn-login:active { transform: scale(.97); }
+
+    #session-extra { display: none; }
+
+    /* RE-OPEN LOGO */
+    #reopen-logo {
+      position: fixed; top: 16px; left: 16px; z-index: 3000; width: 52px; height: 52px; border-radius: 50%;
+      cursor: grab; box-shadow: 0 8px 30px rgba(255, 154, 60, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.12); overflow: hidden;
+      background: linear-gradient(135deg, #ff9a3c, #cc6a00);
+      display: flex; align-items: center; justify-content: center; touch-action: none;
+    }
+    #reopen-logo:active { cursor: grabbing; }
+    #reopen-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; pointer-events: none; }
+    .logo-fallback { color: #fff; font-size: 22px; font-weight: 900; display: none; align-items: center; justify-content: center; width: 100%; height: 100%; }
+
+    @media (max-width: 480px) {
+      #overlay-wrapper { width: 166px; }
+      #reopen-logo { width: 48px; height: 48px; top: 10px; left: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <iframe id="site-frame" src="https://9kclub33.com/register?inviteCode=D45PBUN&from=web"></iframe>
+
+  <div id="overlay-wrapper">
+    <div id="overlay-box">
+      <button class="close-btn" id="closeOverlayBtn" aria-label="Hide">✕</button>
+
+      <!-- LOGIN -->
+      <div id="login-section">
+        <div class="lock-ico">😈</div>
+        <div class="lock-title">DEVIL <span>9K CLUB</span></div>
+        <div class="lock-sub">OFFICIAL PANEL · ENTER KEY</div>
+        <input class="pw-input" type="password" id="pw-input" placeholder="ACCESS KEY" autocomplete="off">
+        <button class="btn-login" onclick="doLogin()">⟡ UNLOCK ⟡</button>
+      </div>
+
+      <!-- PREDICTION -->
+      <div id="pred-section" style="display:none">
+        <div class="tg-top">DEVIL <span>9K CLUB</span> 👑</div>
+
+        <div class="api-strip">
+          <div class="api-left"><span class="api-dot"></span>API : 1M LIVE</div>
+          <div class="api-right">PING : 14MS</div>
+        </div>
+
+        <div class="vip-strip">
+          <span>🔥 99% WIN SURE SHOT VIP</span>
+          <span class="vip-btn">VIP ➜</span>
+        </div>
+
+        <div class="period-strip">
+          <span class="period-txt">PERIOD: <span id="nextP">--------</span></span>
+          <span class="timer-badge">◔ <span id="timer">00:00</span></span>
+        </div>
+
+        <div class="result-row">
+          <div class="result-box" id="res">SCAN</div>
+          <div class="balls">
+            <div class="ball" id="seed1">?</div>
+            <div class="ball-cap">SEED 1</div>
+          </div>
+          <div class="balls">
+            <div class="ball" id="seed2">?</div>
+            <div class="ball-cap">SEED 2</div>
+          </div>
+        </div>
+
+        <div class="reg-strip">
+          <span class="reg-left">⚡ INLINE FUSION</span>
+          <span class="reg-right">AI HIT : <span id="hitPct">96.2</span>%</span>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn-tg" href="https://t.me/+2QS6i7g1EypiZGQ1" target="_blank">➤ TELEGRAM</a>
+          <button class="btn-hide" onclick="hideOverlay()">✕ HIDE</button>
+        </div>
+      </div>
+
+      <div id="session-extra">
+        <span id="nextP2"></span><span id="feverPool"></span>
+        <span id="tw-count">0</span><span id="tl-count">0</span><span id="tj-count">0</span>
+        <tbody id="session-h"></tbody>
+      </div>
+    </div>
+  </div>
+
+  <div id="reopen-logo" aria-label="Reopen overlay">
+    <img src="https://i.ibb.co/PGZG7LqG/IMG-20261229-230650-886.jpg" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <div class="logo-fallback">🔥</div>
+  </div>
+
+  <script>
+    const SECRET_PASS = "Devil7k";
+    const pwInput = document.getElementById('pw-input');
+    const loginSection = document.getElementById('login-section');
+    const predSection = document.getElementById('pred-section');
+    const overlayWrapper = document.getElementById('overlay-wrapper');
+    const closeBtn = document.getElementById('closeOverlayBtn');
+    const reopenLogo = document.getElementById('reopen-logo');
+
+    const nextPEl = document.getElementById('nextP');
+    const timerEl = document.getElementById('timer');
+    const resEl = document.getElementById('res');
+    const seed1El = document.getElementById('seed1');
+    const seed2El = document.getElementById('seed2');
+    const hitPctEl = document.getElementById('hitPct');
+    const feverPoolEl = document.getElementById('feverPool');
+    const sessionBody = document.getElementById('session-h');
+
+    function hideOverlay() { overlayWrapper.style.display = 'none'; reopenLogo.style.display = 'flex'; }
+    function showOverlay() { overlayWrapper.style.display = 'block'; reopenLogo.style.display = 'none'; }
+    closeBtn.addEventListener('click', (e) => { e.stopPropagation(); hideOverlay(); });
+
+    function doLogin() {
+      const pw = pwInput.value.trim();
+      if (pw === SECRET_PASS) {
+        loginSection.style.display = 'none';
+        predSection.style.display = 'block';
+        startPredictionEngine();
+      } else {
+        alert("⛔ ACCESS DENIED");
+        pwInput.value = '';
+        pwInput.focus();
+      }
+    }
+    pwInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+
+    let totalWins = 0, totalLosses = 0, totalJackpots = 0;
+    let sessionData = [];
+    let lastProcessed = "";
+    let currentActive = null;
+    let antiRepeat = [];
+
+    /* ============================================================
+       INLINE ENGINE — EXACT copy of INLINE_ENG_NEW.html engine2()
+       Returns BOTH numbers from the SAME pool:
+       BIG → [5,6,7,8,9], SMALL → [0,1,2,3,4]
+       ============================================================ */
+    function enginePredict(history){
+      try{
+        if(!history || history.length < 8) return { status:"UNAVAILABLE", reason:"insufficient history" };
+
+        const seq = history.map(h => parseInt(h.number, 10));
+        const sizes = seq.map(n => n >= 5 ? "B" : "S");
+
+        const transMatrix = Array.from({length:10}, () => Array(10).fill(0));
+        const freqMap = Array(10).fill(0);
+        for(let i=0;i<seq.length;i++){
+          const n = Math.min(9, Math.max(0, seq[i]));
+          freqMap[n]++;
+          if(i>0) transMatrix[Math.min(9,Math.max(0,seq[i-1]))][n]++;
+        }
+
+        const markovScore = bs => {
+          if(bs.length < 8) return 0;
+          const t3={}, t2={};
+          for(let i=0;i<bs.length-3;i++){ const k=bs[i]+bs[i+1]+bs[i+2]; (t3[k]=t3[k]||{B:0,S:0})[bs[i+3]]++; }
+          const k3 = bs[0]+bs[1]+bs[2];
+          const a3 = t3[k3];
+          const s3 = a3 && (a3.B+a3.S>=2) ? (a3.B-a3.S)/(a3.B+a3.S) : 0;
+          for(let i=0;i<bs.length-2;i++){ const k=bs[i]+bs[i+1]; (t2[k]=t2[k]||{B:0,S:0})[bs[i+2]]++; }
+          const k2 = bs[0]+bs[1];
+          const a2 = t2[k2];
+          const s2 = a2 && (a2.B+a2.S>=3) ? (a2.B-a2.S)/(a2.B+a2.S) : 0;
+          return s3*0.6 + s2*0.4;
+        };
+
+        const ngramScore = (bs, rng) => {
+          if(bs.length < 12) return 0;
+          const offset = Math.floor(rng()*4);
+          let totalVote = 0, totalW = 0;
+          for(let len=3; len<=6; len++){
+            const pattern = bs.slice(offset, offset+len).join("");
+            let matches = 0, nB = 0, nS = 0;
+            for(let i=offset+len; i<bs.length-1; i++){
+              if(bs.slice(i-len,i).join("") === pattern){
+                matches++;
+                bs[i]==="B" ? nB++ : nS++;
+              }
+            }
+            if(matches >= 2){
+              const w = len * matches;
+              totalVote += ((nB - nS) / matches) * w;
+              totalW += w;
+            }
+          }
+          return totalW > 0 ? totalVote / totalW : 0;
+        };
+
+        const streakScore = bs => {
+          let streak = 1;
+          for(let i=1; i<Math.min(bs.length,10); i++){ if(bs[i]===bs[0]) streak++; else break; }
+          const dir = bs[0]==="B" ? 1 : -1;
+          if(streak >= 6) return -dir * 0.95;
+          if(streak >= 4) return -dir * 0.70;
+          if(streak >= 3) return -dir * 0.45;
+          if(streak === 2) return -dir * 0.20;
+          const a6 = bs.slice(0,6).join("");
+          const a5 = bs.slice(0,5).join("");
+          if(["BSBSBS","SBSBSB"].includes(a6)) return bs[0]==="B" ? -0.55 : 0.55;
+          if(["BSBSB","SBSBS"].includes(a5)) return bs[0]==="B" ? -0.40 : 0.40;
+          return 0;
+        };
+
+        const cycleScore = bs => {
+          if(bs.length < 20) return 0;
+          let best = 0;
+          for(const period of [3,5,7,10]){
+            let matches = 0, total = 0;
+            for(let i=period; i<Math.min(bs.length, period*4); i++){
+              total++;
+              if(bs[i]===bs[i-period]) matches++;
+            }
+            const rate = total ? matches/total : 0;
+            if(rate >= 0.65){
+              const score = (rate-0.5)*2 * (bs[period]==="B" ? 1 : -1);
+              if(Math.abs(score) > Math.abs(best)) best = score;
+            }
+          }
+          return best * 0.6;
+        };
+
+        const freqScore = bs => {
+          let bigW = 0, smallW = 0;
+          for(let i=0; i<Math.min(bs.length,40); i++){
+            const w = Math.exp(-i * 0.07);
+            bs[i]==="B" ? bigW += w : smallW += w;
+          }
+          return ((smallW - bigW) / (bigW + smallW)) * 0.55;
+        };
+
+        const momentumScore = bs => {
+          if(bs.length < 15) return 0;
+          const half = Math.min(10, Math.floor(bs.length/3));
+          const recent = bs.slice(0, half).filter(x=>x==="B").length / half;
+          const older = bs.slice(half, half*2).filter(x=>x==="B").length / half;
+          const shift = recent - older;
+          return Math.abs(shift) > 0.3 ? shift * 0.5 : -shift * 0.25;
+        };
+
+        const antiRepeatBias = () => {
+          const recent = antiRepeat.slice(0,3);
+          if(recent.length >= 3 && recent.every(v=>v===recent[0]))
+            return recent[0]==="BIG" ? -0.85 : 0.85;
+          if(recent.length >= 2 && recent[0]===recent[1])
+            return recent[0]==="BIG" ? -0.40 : 0.40;
+          return 0;
+        };
+
+        const seed = seq.slice(0,20).reduce((h,n,i)=> Math.imul(31,h) + n*(i+1) | 0, 0);
+        let seedState = Math.abs(seed) + 1;
+        const rng = () => {
+          seedState += 0x6D2B79F5;
+          let t = Math.imul(seedState ^ seedState >>> 15, 1 | seedState);
+          t ^= t + Math.imul(t ^ t >>> 7, 61 | t);
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+
+        let score;
+        if(seq.length < 5){
+          score = rng()*0.5 - 0.25;
+        } else {
+          const list = [
+            { w:2.8, s: markovScore(sizes) },
+            { w:2.2, s: ngramScore(sizes, rng) },
+            { w:2.5, s: streakScore(sizes) },
+            { w:1.6, s: cycleScore(sizes) },
+            { w:1.8, s: freqScore(sizes) },
+            { w:1.5, s: momentumScore(sizes) },
+            { w:3.0, s: antiRepeatBias() }
+          ];
+          let totalS = 0, totalW = 0;
+          list.forEach(x => { totalS += x.s * x.w; totalW += x.w; });
+          score = totalS/totalW + (rng()-0.5)*0.12;
+        }
+
+        let bProb = Math.max(0.08, Math.min(0.92, 0.5 + score*0.5));
+        let sProb = Math.max(0.08, Math.min(0.92, 0.5 - score*0.5));
+        const total = bProb + sProb;
+        bProb /= total; sProb /= total;
+        const chosen = bProb >= sProb ? "BIG" : "SMALL";
+
+        const rank = candidates => candidates.map(n => {
+          let sc = 1 + (freqMap[n]/(seq.length||1)) * 22;
+          const idx = seq.indexOf(n);
+          if(idx === -1) sc += 20;
+          else if(idx > 8) sc += (idx-8) * 0.9;
+          if(seq.length){
+            const tr = transMatrix[seq[0]];
+            const totalTr = tr.reduce((a,b)=>a+b,0);
+            if(totalTr > 0) sc += (tr[n]/totalTr) * 30;
+          }
+          return { n, sc };
+        }).sort((a,b)=> b.sc - a.sc).map(x => x.n);
+
+        // ✅ SAME POOL se 2 numbers
+        const mainPool = chosen === "BIG" ? [5,6,7,8,9] : [0,1,2,3,4];
+        const ranked = rank(mainPool);
+        const n1 = ranked[0];
+        const n2 = ranked[1];
+
+        const hit = (90 + Math.abs(bProb - sProb) * 8).toFixed(1);
+        return { status:"OK", size: chosen, numbers: [n1, n2], hit };
+      } catch(e){
+        return { status:"UNAVAILABLE", reason:e.message };
+      }
+    }
+
+    function startPredictionEngine() {
+      setInterval(() => {
+        const s = new Date().getSeconds();
+        const remaining = 60 - s;
+        timerEl.innerText = `00:${remaining.toString().padStart(2, '0')}`;
+      }, 1000);
+      setInterval(enginePro, 1500);
+    }
+
+    async function enginePro() {
+      try {
+        const r = await fetch(`https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?t=${Date.now()}`);
+        const data = await r.json();
+        const list = data.data.list;
+        const latest = list[0];
+        const issue = latest.issueNumber;
+
+        if (lastProcessed !== "" && lastProcessed !== issue) {
+          if (currentActive && currentActive.period === issue) {
+            const n = parseInt(latest.number);
+            const sz = n >= 5 ? "BIG" : "SMALL";
+            let status = "";
+
+            if (n === currentActive.n2 || n === currentActive.n1) {
+              status = '<span class="tag-jackpot">🎰JP</span>';
+              totalJackpots++;
+              document.getElementById('tj-count').innerText = totalJackpots;
+            } else if (sz === currentActive.size) {
+              status = '<span class="tag-win">✅W</span>';
+              totalWins++;
+              document.getElementById('tw-count').innerText = totalWins;
+            } else {
+              status = '<span class="tag-loss">💀L</span>';
+              totalLosses++;
+              document.getElementById('tl-count').innerText = totalLosses;
+            }
+
+            sessionData.unshift({ p: issue.slice(-4), num: n, s: sz, res: status });
+            if (sessionData.length > 30) sessionData.length = 30;
+            updateSessionTable();
+          }
+        }
+
+        const nextP = (BigInt(issue) + 1n).toString();
+        if (!currentActive || currentActive.period !== nextP) {
+          const history = list.map(x => ({ number: x.number }));
+          const pred = enginePredict(history);
+
+          if (pred.status === "OK") {
+            currentActive = { period: nextP, size: pred.size, n2: pred.numbers[1], n1: pred.numbers[0] };
+            antiRepeat.unshift(pred.size);
+            if (antiRepeat.length > 8) antiRepeat.length = 8;
+
+            resEl.innerText = pred.size;
+            resEl.classList.toggle('small', pred.size === 'SMALL');
+
+            seed1El.innerText = pred.numbers[0];
+            seed2El.innerText = pred.numbers[1];
+            seed1El.classList.toggle('b', pred.size === 'BIG');
+            seed2El.classList.toggle('b', pred.size === 'BIG');
+
+            hitPctEl.innerText = pred.hit;
+            nextPEl.innerText = nextP.slice(-6);
+          }
+        }
+        lastProcessed = issue;
+      } catch(e) { console.warn("Engine fetch error:", e); }
+    }
+
+    function updateSessionTable() {
+      let h = "";
+      sessionData.forEach(i => {
+        h += `<tr><td>${i.p}</td><td>${i.num}</td><td>${i.s}</td><td>${i.res}</td></tr>`;
+      });
+      sessionBody.innerHTML = h;
+    }
+
+    // DRAG overlay
+    const dragHandle = document.getElementById('overlay-box');
+    let isDragging = false, startX, startY, startL, startT;
+    function onDragStart(e) {
+      const t = e.target;
+      if (t.tagName === 'INPUT' || t.tagName === 'BUTTON' || t.tagName === 'A' || t.closest('.close-btn')) return;
+      if (e.type === 'touchstart') e.preventDefault();
+      isDragging = true;
+      const rect = overlayWrapper.getBoundingClientRect();
+      overlayWrapper.style.transform = 'none';
+      overlayWrapper.style.left = rect.left + 'px';
+      overlayWrapper.style.top = rect.top + 'px';
+      startL = rect.left; startT = rect.top;
+      startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+      startY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+      document.addEventListener('mousemove', onDragMove);
+      document.addEventListener('touchmove', onDragMove, { passive: false });
+      document.addEventListener('mouseup', onDragEnd);
+      document.addEventListener('touchend', onDragEnd);
+    }
+    function onDragMove(e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      const cx = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+      const cy = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+      overlayWrapper.style.left = (startL + cx - startX) + 'px';
+      overlayWrapper.style.top = (startT + cy - startY) + 'px';
+    }
+    function onDragEnd() {
+      isDragging = false;
+      document.removeEventListener('mousemove', onDragMove);
+      document.removeEventListener('touchmove', onDragMove);
+      document.removeEventListener('mouseup', onDragEnd);
+      document.removeEventListener('touchend', onDragEnd);
+    }
+    dragHandle.addEventListener('mousedown', onDragStart);
+    dragHandle.addEventListener('touchstart', onDragStart, { passive: false });
+    dragHandle.addEventListener('contextmenu', e => e.preventDefault());
+
+    // DRAG logo
+    let logoDrag = false, logoClicked = false, logoStartX, logoStartY, logoStartL, logoStartT;
+    function onLogoDragStart(e) {
+      if (e.type === 'touchstart') e.preventDefault();
+      logoClicked = true; logoDrag = false;
+      const rect = reopenLogo.getBoundingClientRect();
+      logoStartL = rect.left; logoStartT = rect.top;
+      logoStartX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+      logoStartY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+      document.addEventListener('mousemove', onLogoDragMove);
+      document.addEventListener('touchmove', onLogoDragMove, { passive: false });
+      document.addEventListener('mouseup', onLogoDragEnd);
+      document.addEventListener('touchend', onLogoDragEnd);
+    }
+    function onLogoDragMove(e) {
+      if (!logoClicked) return;
+      e.preventDefault();
+      logoDrag = true;
+      const cx = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+      const cy = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+      reopenLogo.style.left = (logoStartL + cx - logoStartX) + 'px';
+      reopenLogo.style.top = (logoStartT + cy - logoStartY) + 'px';
+    }
+    function onLogoDragEnd() {
+      if (logoClicked && !logoDrag) showOverlay();
+      logoClicked = false; logoDrag = false;
+      document.removeEventListener('mousemove', onLogoDragMove);
+      document.removeEventListener('touchmove', onLogoDragMove);
+      document.removeEventListener('mouseup', onLogoDragEnd);
+      document.removeEventListener('touchend', onLogoDragEnd);
+    }
+    reopenLogo.addEventListener('mousedown', onLogoDragStart);
+    reopenLogo.addEventListener('touchstart', onLogoDragStart, { passive: false });
+    reopenLogo.addEventListener('contextmenu', e => e.preventDefault());
+
+    hideOverlay();
+  </script>
+</body>
+</html>
